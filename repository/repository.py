@@ -33,6 +33,8 @@ class StudentRepository:
 
     def update_student(self,roll: str, student_payload:dict):
         student = self.connection.query(Student).filter(Student.roll_number == roll).first()
+        if not student:
+            return None
         for key, value in student_payload.items():
             setattr(student, key, value)
         self.connection.commit()

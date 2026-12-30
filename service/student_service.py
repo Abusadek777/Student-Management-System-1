@@ -26,6 +26,8 @@ class StudentService:
     def update_student(self, roll: str, student_payload: StudentUpdate):
         payload =  student_payload.model_dump(exclude_unset= True, exclude_none= True)
         db_object = self.studentRepository.update_student(roll, payload)
+        if not db_object:
+            return "Student not found"
         return StudentResponse.model_validate(db_object)
 
 
