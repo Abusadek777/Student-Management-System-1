@@ -1,5 +1,4 @@
-from schema import StudentCreate,StudentResponse
-from repository.repository import StudentRepository
+from schema import StudentCreate, StudentResponse, StudentUpdate
 from model.student_model import Student
 from repository.repository import StudentRepository
 
@@ -21,13 +20,14 @@ class StudentService:
         return response_list
     def delete_student(self,student_id: int):
         return self.studentRepository.delete_student(student_id)
+    def delete_all_students(self):
+        return self.studentRepository.delete_all_students()
 
-    def upate_student(self, student_id: int, student_payload: dict):
-        student = self.connection.query(Student).filter(Student.id == student_id).first()
-        for key, value in student_payload.items():
-            setattr(student, key, value)
-            self.connection.commit()
-            self.connection.refresh(student)
+    def update_student(self, roll: str, student_payload: StudentUpdate):
+        payload =  student_payload.model_dump(exclude_unset= True, exclude_none= True)
+        db_object = self.studentRepository.update_student(roll, payload)
+        return StudentResponse.model_validate(db_object)
+
 
 
 

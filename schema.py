@@ -16,15 +16,18 @@ class StudentResponse(BaseModel):
     age: int
     email: str
     roll_number: str
-   
 
     class Config:
         from_attributes = True
+   
+
+
 
 class StudentUpdate(BaseModel):
     name: Optional[str] = None
     age: Optional[int] = None
     email: Optional[str] = None
+    roll_number: Optional[str] = None
 
 
 

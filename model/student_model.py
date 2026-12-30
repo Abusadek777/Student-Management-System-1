@@ -10,6 +10,6 @@ class Student(Base):
     age = Column(Integer)
     email = Column(String(100))
     roll_number = Column(String(100))
-    created_at = Column(DateTime, default=datetime.now())
-    updated_at = Column(DateTime, default=datetime.now(), onupdate=datetime.now())
+    created_at = Column(DateTime, default=datetime.now)
+    updated_at = Column(DateTime, default=datetime.now, onupdate=datetime.now)
 

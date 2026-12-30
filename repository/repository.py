@@ -25,10 +25,16 @@ class StudentRepository:
             self.connection.commit()
             return "Deleted Successfully"
         return "Student not found"
-    def update_student(self,roll:str, student_payload:dict):
-        student = self.connection.query(Student).filter(Student.roll == roll).first()
+
+    def delete_all_students(self):
+        deleted_count = self.connection.query(Student).delete()
+        self.connection.commit()
+        return {"message":"All Students Deleted Successfully", "deleted_count":deleted_count}
+
+    def update_student(self,roll: str, student_payload:dict):
+        student = self.connection.query(Student).filter(Student.roll_number == roll).first()
         for key, value in student_payload.items():
             setattr(student, key, value)
-            self.connection.commit()
-            self.connection.refresh(student)
+        self.connection.commit()
+        self.connection.refresh(student)
         return student
